@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Edukate - Our Courses</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        /* --- Dark Mode Variables --- */
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #555555;
+            --heading-color: #1e293b;
+            --card-bg: #ffffff;
+            --navbar-bg: #ffffff;
+            --border-color: #eeeeee;
+            --input-bg: #ffffff;
+            --transition: 0.3s;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #0f172a;
+            --text-color: #94a3b8;
+            --heading-color: #f8fafc;
+            --card-bg: #1e293b;
+            --navbar-bg: #0f172a;
+            --border-color: #334155;
+            --input-bg: #334155;
+        }
+
+        body { 
+            background-color: var(--bg-color); 
+            color: var(--text-color); 
+            font-family: 'Poppins', sans-serif;
+            transition: var(--transition);
+        }
+
+        h1, h2, h3, h4, h5, h6, .display-4, .display-5 { 
+            color: var(--heading-color) !important; 
+            transition: var(--transition);
+        }
+
+        .text-primary { color: #4e73df !important; }
+        .bg-primary { background-color: #4e73df !important; }
+        .btn-primary { background-color: #4e73df; border: none; border-radius: 8px; }
+
+        /* --- Navbar & Toggle --- */
+        .navbar { background-color: var(--navbar-bg) !important; border-bottom: 1px solid var(--border-color); }
+        .nav-link { color: var(--text-color) !important; }
+        .nav-link.active { color: #4e73df !important; font-weight: 600; }
+
+        .theme-switch-wrapper { display: flex; align-items: center; }
+        .theme-switch { display: inline-block; height: 26px; position: relative; width: 50px; }
+        .theme-switch input { display: none; }
+        .slider { background-color: #ccc; bottom: 0; cursor: pointer; left: 0; position: absolute; right: 0; top: 0; transition: .4s; display: flex; align-items: center; justify-content: space-between; padding: 0 5px; }
+        .slider:before { background-color: #fff; bottom: 3px; content: ""; height: 20px; left: 3px; position: absolute; transition: .4s; width: 20px; z-index: 2; }
+        input:checked + .slider { background-color: #4e73df; }
+        input:checked + .slider:before { transform: translateX(24px); }
+        .slider.round { border-radius: 34px; }
+        .slider.round:before { border-radius: 50%; }
+
+        /* --- Hero --- */
+        .jumbotron { 
+            background: linear-gradient(45deg, rgba(30, 41, 59, 0.9), rgba(78, 115, 223, 0.8)), url('img/header-bg.jpg');
+            background-size: cover;
+            border-radius: 0 0 100px 0;
+        }
+
+        /* --- Course Cards --- */
+        .course-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+            height: 100%;
+        }
+        .course-card:hover { transform: translateY(-10px); }
+        .course-img { position: relative; height: 200px; overflow: hidden; }
+        .course-img img { width: 100%; height: 100%; object-fit: cover; }
+        .course-badge { position: absolute; top: 15px; left: 15px; background: #4e73df; color: #fff; padding: 5px 15px; border-radius: 50px; font-size: 12px; font-weight: 600; }
+        .course-content { padding: 25px; }
+        
+        .form-control { background-color: var(--input-bg); border: 1px solid var(--border-color); color: var(--text-color); }
+        .form-control:focus { background-color: var(--input-bg); color: var(--text-color); }
+
+        footer { background-color: #111 !important; }
+    </style>
+</head>
+
+<body>
+    <div class="container-fluid bg-dark d-none d-lg-block">
+        <div class="row py-2 px-lg-5">
+            <div class="col-lg-6 text-left text-white">
+                <small><i class="fa fa-phone-alt mr-2"></i>+92 335 3566 563</small>
+                <small class="px-3">|</small>
+                <small><i class="fa fa-envelope mr-2"></i>dimplecs@gmail.com</small>
+            </div>
+            <div class="col-lg-6 text-right">
+                <div class="d-inline-flex align-items-center">
+                    <a class="text-white px-2" href=""><i class="fab fa-facebook-f"></i></a>
+                    <a class="text-white px-2" href=""><i class="fab fa-linkedin-in"></i></a>
+                    <a class="text-white px-2" href=""><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg sticky-top py-3 px-lg-5">
+        <a href="index.html" class="navbar-brand">
+            <h1 class="m-0 text-primary" style="font-weight: 700;"><i class="fa fa-graduation-cap mr-3"></i>EDUKATE</h1>
+        </a>
+        <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+            <span class="fa fa-bars text-primary"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-between px-lg-3" id="navbarCollapse">
+            <div class="navbar-nav mx-auto py-0">
+                <a href="index.html" class="nav-item nav-link">Home</a>
+                <a href="about.html" class="nav-item nav-link">About</a>
+                <a href="course.html" class="nav-item nav-link active">Courses</a>
+                <a href="contact.html" class="nav-item nav-link">Contact</a>
+            </div>
+            <div class="theme-switch-wrapper mr-4">
+                <label class="theme-switch" for="checkbox">
+                    <input type="checkbox" id="checkbox" />
+                    <div class="slider round">
+                        <i class="fa fa-sun text-warning" style="font-size: 10px;"></i>
+                        <i class="fa fa-moon text-white" style="font-size: 10px;"></i>
+                    </div>
+                </label>
+            </div>
+            <a href="" class="btn btn-primary d-none d-lg-block px-4">Join Us</a>
+        </div>
+    </nav>
+
+    <div class="jumbotron jumbotron-fluid position-relative">
+        <div class="container text-center py-5">
+            <h1 class="text-white display-4 mb-3" style="font-weight: 800;">Explore Our Courses</h1>
+            <p class="text-white-50 mb-4">Learn what is needed in today's digital world.</p>
+            <div class="mx-auto" style="max-width: 600px;">
+                <div class="input-group">
+                    <input type="text" class="form-control border-0 py-4" placeholder="Search for courses..." style="border-radius: 12px 0 0 12px; height: 55px;">
+                    <div class="input-group-append">
+                        <button class="btn btn-primary px-4" style="border-radius: 0 12px 12px 0;">Search</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid py-5">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h6 class="text-primary text-uppercase" style="letter-spacing: 3px;">Catalog</h6>
+                <h1 class="display-5" style="font-weight: 700;">New Releases</h1>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="course-card">
+                        <div class="course-img">
+                            <span class="course-badge">Development</span>
+                            <img src="img/courses-1.jpg" alt="Course 1">
+                        </div>
+                        <div class="course-content">
+                            <div class="d-flex justify-content-between mb-2">
+                                <small><i class="fa fa-user-tie text-primary mr-2"></i>Dimple CS</small>
+                                <small class="text-warning"><i class="fa fa-star"></i> 4.9</small>
+                            </div>
+                            <h5 class="mb-3">Full Stack Web Development BootCamp</h5>
+                            <p class="small">Learn HTML, CSS, JS and backend from zero to hero.</p>
+                            <hr style="border-color: var(--border-color);">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h4 class="text-primary m-0">$49.00</h4>
+                                <a href="#" class="btn btn-sm btn-outline-primary px-3">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="course-card">
+                        <div class="course-img">
+                            <span class="course-badge">Design</span>
+                            <img src="img/courses-2.jpg" alt="Course 2">
+                        </div>
+                        <div class="course-content">
+                            <div class="d-flex justify-content-between mb-2">
+                                <small><i class="fa fa-user-tie text-primary mr-2"></i>Sarah K.</small>
+                                <small class="text-warning"><i class="fa fa-star"></i> 4.7</small>
+                            </div>
+                            <h5 class="mb-3">UI/UX Design Masterclass with Figma</h5>
+                            <p class="small">Learn to Design Modern Mobile and Web Interfaces.</p>
+                            <hr style="border-color: var(--border-color);">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h4 class="text-primary m-0">$35.00</h4>
+                                <a href="#" class="btn btn-sm btn-outline-primary px-3">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="course-card">
+                        <div class="course-img">
+                            <span class="course-badge">Marketing</span>
+                            <img src="img/courses-3.jpg" alt="Course 3">
+                        </div>
+                        <div class="course-content">
+                            <div class="d-flex justify-content-between mb-2">
+                                <small><i class="fa fa-user-tie text-primary mr-2"></i>Ali Raza</small>
+                                <small class="text-warning"><i class="fa fa-star"></i> 4.8</small>
+                            </div>
+                            <h5 class="mb-3">Digital Marketing & SEO Strategy</h5>
+                            <p class="small">Learn how to make your business top on Google.</p>
+                            <hr style="border-color: var(--border-color);">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h4 class="text-primary m-0">$29.00</h4>
+                                <a href="#" class="btn btn-sm btn-outline-primary px-3">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-5">
+                <div class="col-12">
+                    <nav>
+                        <ul class="pagination justify-content-center mb-0">
+                            <li class="page-item disabled"><a class="page-link" href="#">&laquo;</a></li>
+                            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item"><a class="page-link" href="#">2</a></li>
+                            <li class="page-item"><a class="page-link" href="#">&raquo;</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="container-fluid py-5 px-sm-3 px-lg-5 mt-5">
+        <div class="row pt-5">
+            <div class="col-lg-4 col-md-6 mb-5">
+                <h1 class="text-white mb-4"><i class="fa fa-graduation-cap mr-3"></i>Edukate</h1>
+                <p>This platform is a dedicated project built to bridge the gap between students and technology. Every module is crafted to provide real-world value.</p>
+                <div class="d-flex justify-content-start mt-4">
+                    <a class="btn btn-outline-light btn-square mr-2" href="#"><i class="fab fa-twitter"></i></a>
+                    <a class="btn btn-outline-light btn-square mr-2" href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a class="btn btn-outline-light btn-square mr-2" href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-5">
+                <h5 class="text-white text-uppercase mb-4" style="letter-spacing: 3px;">Learning Paths</h5>
+                <div class="d-flex flex-column justify-content-start">
+                    <a class="text-white-50 mb-2" href="#"><i class="fa fa-angle-right mr-2"></i>Web Development</a>
+                    <a class="text-white-50 mb-2" href="#"><i class="fa fa-angle-right mr-2"></i>Graphic Design</a>
+                    <a class="text-white-50 mb-2" href="#"><i class="fa fa-angle-right mr-2"></i>Data Science</a>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-5">
+                <h5 class="text-white text-uppercase mb-4" style="letter-spacing: 3px;">Get In Touch</h5>
+                <p class="text-white-50"><i class="fa fa-map-marker-alt mr-2"></i>Karachi, Pakistan</p>
+                <p class="text-white-50"><i class="fa fa-phone-alt mr-2"></i>+92 335 3566 563</p>
+                <p class="text-white-50"><i class="fa fa-envelope mr-2"></i>dimplecs@gmail.com</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const toggleSwitch = document.querySelector('.theme-switch input[type="checkbox"]');
+        const currentTheme = localStorage.getItem('theme');
+
+        if (currentTheme) {
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            if (currentTheme === 'dark') { toggleSwitch.checked = true; }
+        }
+
+        function switchTheme(e) {
+            if (e.target.checked) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'light');
+                localStorage.setItem('theme', 'light');
+            }    
+        }
+        toggleSwitch.addEventListener('change', switchTheme, false);
+    </script>
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
